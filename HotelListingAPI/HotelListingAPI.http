@@ -38,3 +38,36 @@ Content-Type: application/json
 }
 
 ###
+@id=2
+GET {{HotelListingAPI_HostAddress}}/api/countries
+
+###
+
+POST {{HotelListingAPI_HostAddress}}/api/countries
+Content-Type: application/json
+
+{
+   "name": "Test Country",
+   "shortName" :"TC"
+}
+
+###
+
+DELETE {{HotelListingAPI_HostAddress}}/api/countries/{{id}}
+
+###
+
+GET {{HotelListingAPI_HostAddress}}/api/countries/{{id}}
+
+###
+
+PUT {{HotelListingAPI_HostAddress}}/api/countries/{{id}}
+Content-Type: application/json
+
+{
+   "countryId":2,
+   "name": "Test Country",
+   "shortName" :"TC"
+}
+
+###
