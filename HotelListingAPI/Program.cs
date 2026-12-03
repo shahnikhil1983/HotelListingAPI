@@ -8,7 +8,10 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionStgring = builder.Configuration.GetConnectionString("HotelListingDbConnectionString");
 builder.Services.AddDbContext<HotelListingDbContext>(options => options.UseSqlServer(connectionStgring));
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddJsonOptions(options =>
+{
+    options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+});
 // Register OpenAPI document
 builder.Services.AddOpenApi("v1");
 

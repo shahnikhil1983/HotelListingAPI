@@ -1,78 +1,104 @@
-﻿using HotelListingAPI.Data;
-using Microsoft.AspNetCore.Http.HttpResults;
+﻿
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using HotelListingAPI.Data;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+namespace HotelListingAPI.Controllers;
 
-namespace HotelListingAPI.Controllers
+[Route("api/[controller]")]
+[ApiController]
+public class HotelsController(HotelListingDbContext context) : ControllerBase
 {
-	[Route("api/[controller]")]
-	[ApiController]
-	public class HotelsController : ControllerBase
-	{
-		private static List<Hotel> hotels = new List<Hotel>
-		{
-			new Hotel{Id = 1, Name = "Grand Plaza", Address ="123 Main St", Rating =4.5},
-			new Hotel{Id = 2, Name = "Ocean View", Address ="456 Beach Rd", Rating =4.7},
-		};
-		// GET: api/<HotelController>
-		[HttpGet]
-		public ActionResult<IEnumerable<Hotel>> Get()
-		{
-			return Ok(hotels); 
-		}
 
-		// GET api/<HotelController>/5
-		[HttpGet("{id}")]
-		public ActionResult<Hotel> Get(int id)
-		{
-			var hotel = hotels.FirstOrDefault(h => h.Id == id);
-			if (hotel == null)
-			{
-				return NotFound();
-			}
-			return Ok(hotel);
-		}
+	// GET: api/Hotels
+	[HttpGet]
+    public async Task<ActionResult<IEnumerable<Hotel>>> GetHotels()
+    {
+		//select * from hotels left join Countries on hotels.CountryId = countries.Id
+		var hotels = await context.Hotels
+                    .Include(h => h.Country) //Eager loading of the Country navigation property
+					.ToListAsync();
+        return hotels;
+    }  	
+	
+	// GET: api/Hotels/5
+	[HttpGet("{id}")]
+    public async Task<ActionResult<Hotel>> GetHotel(int id)
+    {
+		//select * from hotels left join Countries on hotels.CountryId = countries.Id
+        // where Hotels.Id = @id
+		var hotel = await context.Hotels
+                    .Include(h => h.Country) //Eager loading of the country navigation property
+                    .FirstOrDefaultAsync(q => q.Id == id);
 
-		// POST api/<HotelController>
-		[HttpPost]
-		public ActionResult<Hotel> Post([FromBody] Hotel newHotel)
-		{
-			if (hotels.Any(h => h.Id == newHotel.Id))
-			{
-				return BadRequest("Hotel with Id already exists");
-			}
-			hotels.Add(newHotel);
-			return CreatedAtAction(nameof(Get), new { id = newHotel.Id }, newHotel);
-		}
+        if (hotel == null)
+        {
+            return NotFound();
+        }
 
-		// PUT api/<HotelController>/5
-		[HttpPut("{id}")]
-		public ActionResult Put(int id, [FromBody] Hotel  updateHotel)
-		{
-			var existingHotel = hotels.FirstOrDefault(h => h.Id == id);
-			if(existingHotel == null)
-			{
-				return NotFound();
-			}
-			existingHotel.Name = updateHotel.Name;
-			existingHotel.Address = updateHotel.Address;
-			existingHotel.Rating = updateHotel.Rating;
+        return hotel;
+    }
 
-			return NoContent();
-		}
+    // PUT: api/Hotels/5
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    [HttpPut("{id}")]
+    public async Task<IActionResult> PutHotel(int id, Hotel hotel)
+    {
+        if (id != hotel.Id)
+        {
+            return BadRequest();
+        }
 
-		// DELETE api/<HotelController>/5
-		[HttpDelete("{id}")]
-		public ActionResult Delete(int id)
-		{
-			var hotel = hotels.FirstOrDefault(h => h.Id == id);
-			if(hotel == null)
-			{
-				return NotFound(new {message ="Hotel Not Found"});
-			}
-			hotels.Remove(hotel);
-			return NoContent();
-		}
-	}
+        context.Entry(hotel).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (! await HotelExistsAsync(id))
+            {
+                return NotFound();
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        return NoContent();
+    }
+
+    // POST: api/Hotels
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    [HttpPost]
+    public async Task<ActionResult<Hotel>> PostHotel(Hotel hotel)
+    {
+        context.Hotels.Add(hotel);
+        await context.SaveChangesAsync();
+
+        return CreatedAtAction("GetHotel", new { id = hotel.Id }, hotel);
+    }
+
+    // DELETE: api/Hotels/5
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteHotel(int id)
+    {
+        var hotel = await context.Hotels.FindAsync(id);
+        if (hotel == null)
+        {
+            return NotFound();
+        }
+
+        context.Hotels.Remove(hotel);
+        await context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    private async Task<bool> HotelExistsAsync(int id)
+    {
+        return await context.Hotels.AnyAsync(e => e.Id == id);
+    }
 }

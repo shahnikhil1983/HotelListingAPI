@@ -1,8 +1,27 @@
 @HotelListingAPI_HostAddress = https://localhost:7050
 
-
-@id =1 
 GET {{HotelListingAPI_HostAddress}}/api/hotels
+
+###
+
+@id=7
+GET {{HotelListingAPI_HostAddress}}/api/hotels/{{id}}
+
+###
+
+DELETE {{HotelListingAPI_HostAddress}}/api/hotels/{{id}}
+
+###
+@id=3
+PUT {{HotelListingAPI_HostAddress}}/api/hotels/{{id}}
+Content-Type: application/json
+
+{           "id": 3,
+            "name": "Fortinos",
+            "address": "Torbram Rd",
+            "rating": 4.5,
+            "countryID": 1
+}
 
 ###
 
@@ -10,64 +29,43 @@ POST {{HotelListingAPI_HostAddress}}/api/hotels
 Content-Type: application/json
 
 {
- "id": 5,
- "name":"Grand Plaza",
- "address" : "123 Main st",
- "rating": 4.5
+ "name":"Hotpot",
+ "address" : "Mississauga",
+ "rating": 4.7,
+ "countryId":3
 }
 
 ###
 
-@id=5
-DELETE {{HotelListingAPI_HostAddress}}/api/hotels/{{id}}
-
-###
-
-GET {{HotelListingAPI_HostAddress}}/api/hotels/{{id}}
-
-###
-
-PUT {{HotelListingAPI_HostAddress}}/api/hotels/{{id}}
-Content-Type: application/json
-
-{
-  "id": 5,
- "name":"Grand Plaza",
- "address" : "123 Main st1",
- "rating": 4.5
-}
-
-###
-@id=2
 GET {{HotelListingAPI_HostAddress}}/api/countries
+
+###
+@id=3
+GET {{HotelListingAPI_HostAddress}}/api/countries/{{id}}
 
 ###
 
 POST {{HotelListingAPI_HostAddress}}/api/countries
 Content-Type: application/json
 
+{            	 
+	"Name": "Canada",
+	"shortName" : "CA"
+}
+
+###
+@id=3
+PUT {{HotelListingAPI_HostAddress}}/api/countries/{{id}}
+Content-Type: application/json
+
 {
-   "name": "Test Country",
-   "shortName" :"TC"
+   "countryId": 3,
+   "name": "Australia",
+   "shortName" :"AUS"
 }
 
 ###
 
 DELETE {{HotelListingAPI_HostAddress}}/api/countries/{{id}}
-
-###
-
-GET {{HotelListingAPI_HostAddress}}/api/countries/{{id}}
-
-###
-
-PUT {{HotelListingAPI_HostAddress}}/api/countries/{{id}}
-Content-Type: application/json
-
-{
-   "countryId":2,
-   "name": "Test Country",
-   "shortName" :"TC"
-}
 
 ###
