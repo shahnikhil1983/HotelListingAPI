@@ -1,5 +1,7 @@
 
+using HotelListingAPI.Contract;
 using HotelListingAPI.Data;
+using HotelListingAPI.ServiceLayer;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +9,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 var connectionStgring = builder.Configuration.GetConnectionString("HotelListingDbConnectionString");
 builder.Services.AddDbContext<HotelListingDbContext>(options => options.UseSqlServer(connectionStgring));
+
+builder.Services.AddScoped<ICountriesService, CountriesService>();
+
 
 builder.Services.AddControllers().AddJsonOptions(options =>
 {

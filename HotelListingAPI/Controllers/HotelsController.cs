@@ -37,7 +37,6 @@ public class HotelsController(HotelListingDbContext context) : ControllerBase
                         h.Name,
                         h.Address,
                         h.Rating,
-                        h.CountryId,
                         h.Country!.Name)) // Map the country name to the DTO
 					.FirstOrDefaultAsync();
 

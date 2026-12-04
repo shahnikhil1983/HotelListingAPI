@@ -6,9 +6,9 @@ public class CreateCountryDto
 {
 	[Required]
 	[MaxLength(50)]
-	public string Name { get; set; }
+	public required string Name { get; set; }
 	[Required]
 	[MaxLength(3)]
-	public  string shortName { get; set; }
+	public required string ShortName { get; set; }
 	
 }

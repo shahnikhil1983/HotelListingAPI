@@ -38,7 +38,7 @@ Content-Type: application/json
 GET {{HotelListingAPI_HostAddress}}/api/countries
 
 ###
-
+@id=3
 GET {{HotelListingAPI_HostAddress}}/api/countries/{{id}}
 
 ###

@@ -3,8 +3,8 @@
 namespace HotelListingAPI.DTOs.Country;
 
 public record GetCountryDto(
-	int id,
+	int Id,
 	string Name,
-	string shortName,
+	string ShortName,
 	List<GetHotelSlimDto> Hotels
 	);
