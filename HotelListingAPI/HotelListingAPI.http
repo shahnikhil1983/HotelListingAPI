@@ -4,7 +4,6 @@ GET {{HotelListingAPI_HostAddress}}/api/hotels
 
 ###
 
-@id=7
 GET {{HotelListingAPI_HostAddress}}/api/hotels/{{id}}
 
 ###
@@ -12,11 +11,10 @@ GET {{HotelListingAPI_HostAddress}}/api/hotels/{{id}}
 DELETE {{HotelListingAPI_HostAddress}}/api/hotels/{{id}}
 
 ###
-@id=3
 PUT {{HotelListingAPI_HostAddress}}/api/hotels/{{id}}
 Content-Type: application/json
 
-{           "id": 3,
+{           "id": 13,
             "name": "Fortinos",
             "address": "Torbram Rd",
             "rating": 4.5,
@@ -40,7 +38,7 @@ Content-Type: application/json
 GET {{HotelListingAPI_HostAddress}}/api/countries
 
 ###
-@id=3
+
 GET {{HotelListingAPI_HostAddress}}/api/countries/{{id}}
 
 ###
@@ -54,12 +52,11 @@ Content-Type: application/json
 }
 
 ###
-@id=3
 PUT {{HotelListingAPI_HostAddress}}/api/countries/{{id}}
 Content-Type: application/json
 
 {
-   "countryId": 3,
+   "Id": 3,
    "name": "Australia",
    "shortName" :"AUS"
 }
