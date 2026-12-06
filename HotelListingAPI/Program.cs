@@ -11,6 +11,8 @@ var connectionStgring = builder.Configuration.GetConnectionString("HotelListingD
 builder.Services.AddDbContext<HotelListingDbContext>(options => options.UseSqlServer(connectionStgring));
 
 builder.Services.AddScoped<ICountriesService, CountriesService>();
+builder.Services.AddScoped<IHotelsService, HotelsService>();
+
 
 
 builder.Services.AddControllers().AddJsonOptions(options =>
