@@ -1,5 +1,6 @@
 ﻿using HotelListingAPI.Contract;
 using HotelListingAPI.Data;
+using HotelListingAPI.Results;
 using HotelListingAPI.DTOs.Country;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,25 +8,25 @@ namespace HotelListingAPI.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class CountriesController(ICountriesService countriesService) : ControllerBase
+public class CountriesController(ICountriesService countriesService) : BaseApiController
 {
 
 	// GET: api/Countries
 	[HttpGet]
 	public async Task<ActionResult<IEnumerable<GetCountriesDto>>> GetCountries()
 	{
-		var countries = await countriesService.GetCountriesAsync();
+		var result = await countriesService.GetCountriesAsync();
 
-		return Ok(countries);
+		return ToActionResult(result);
 	}
 
 	// GET: api/Countries/5
 	[HttpGet("{id}")]
 	public async Task<ActionResult<GetCountryDto>> GetCountry(int id)
 	{
-		var country = await countriesService.GetCountryAsync(id);
+		var result = await countriesService.GetCountryAsync(id);
 
-		return country;
+		return ToActionResult(result);
 	}
 
 	// PUT: api/Countries/5
@@ -37,11 +38,9 @@ public class CountriesController(ICountriesService countriesService) : Controlle
 		{
 			return BadRequest();
 		}
-		await countriesService.UpdateCountryAsync(id, updateDto);
-		//update the country here
+		var result = await countriesService.UpdateCountryAsync(id, updateDto);
 
-
-		return NoContent();
+		return ToActionResult(result);
 	}
 
 	// POST: api/Countries
@@ -49,19 +48,22 @@ public class CountriesController(ICountriesService countriesService) : Controlle
 	[HttpPost]
 	public async Task<ActionResult<Country>> PostCountry(CreateCountryDto createDto)
 	{
-		var resultDto = await countriesService.CreateCountryAsync(createDto);
+		var result = await countriesService.CreateCountryAsync(createDto);
 
-		return CreatedAtAction("GetCountry", new { id = resultDto.Id }, resultDto);
+		if (!result.IsSuccess) return MapErrorsToResponse(result.Errors);
+		
+		return CreatedAtAction("GetCountry", new { id = result.IsSuccess }, result);
 	}
 
 	// DELETE: api/Countries/5
 	[HttpDelete("{id}")]
 	public async Task<IActionResult> DeleteCountry(int id)
 	{
-		await countriesService.DeleteCountryAsync(id);
+		var result = await countriesService.DeleteCountryAsync(id);
 
-		return NoContent();
+		return ToActionResult(result);
 	}
 
+	
 
 }
