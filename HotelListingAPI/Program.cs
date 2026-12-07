@@ -1,6 +1,7 @@
 
 using HotelListingAPI.Contract;
 using HotelListingAPI.Data;
+using HotelListingAPI.MappingProfiles;
 using HotelListingAPI.ServiceLayer;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,6 +14,11 @@ builder.Services.AddDbContext<HotelListingDbContext>(options => options.UseSqlSe
 builder.Services.AddScoped<ICountriesService, CountriesService>();
 builder.Services.AddScoped<IHotelsService, HotelsService>();
 
+builder.Services.AddAutoMapper(cfg =>
+{
+	cfg.AddProfile<HotelMappingProfile>();  	  
+	cfg.AddProfile<CountryMappingProfile>();
+});
 
 
 builder.Services.AddControllers().AddJsonOptions(options =>
