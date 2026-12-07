@@ -54,9 +54,9 @@ public class CountriesService(HotelListingDbContext context) : ICountriesService
 			);
 			return Result<GetCountryDto>.Success(dto);
 		}
-		catch (Exception ex)
+		catch 
 		{
-			return Result<GetCountryDto>.Failure();
+			return Result<GetCountryDto>.Failure(new Error(ErrorCodes.Failure, "An unexpected error occurred while creating the country."));
 		}
 	}
 	public async Task<Result> UpdateCountryAsync(int id, UpdateCountryDto updateDto)
@@ -84,11 +84,11 @@ public class CountriesService(HotelListingDbContext context) : ICountriesService
 			country.ShortName = updateDto.ShortName;
 			context.Countries.Update(country);
 			await context.SaveChangesAsync();
-			 return Result.Success();
+			return Result.Success();
 		}
 		catch (Exception ex)
 		{
-			return Result.Failure();
+			return Result.Failure(new Error(ErrorCodes.Failure, "An unexpected error occurred while deleting the country."));
 		}
 	}
 
