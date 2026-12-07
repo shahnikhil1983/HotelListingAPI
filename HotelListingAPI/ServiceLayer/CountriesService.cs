@@ -74,12 +74,12 @@ public class CountriesService(HotelListingDbContext context) : ICountriesService
 				return Result.NotFound(new Error(ErrorCodes.NotFound, $"Country with id {id} not found"));
 			}
 
-			var duplicateName = await CountryExistsAsync(updateDto.Name);
+			//var duplicateName = await CountryExistsAsync(updateDto.Name);
 
-			if (duplicateName)
-			{
-				return Result.Failure(new Error("Conflict", $"Country with name '{updateDto.Name}' already exists"));
-			}
+			//if (duplicateName)
+			//{
+			//	return Result.Failure(new Error("Conflict", $"Country with name '{updateDto.Name}' already exists"));
+			//}
 			country.Name = updateDto.Name;
 			country.ShortName = updateDto.ShortName;
 			context.Countries.Update(country);
